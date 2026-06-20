@@ -1,0 +1,33 @@
+# Compilation and simulation outputs
+simulation/clock_sim
+simulation/clock_sim.exe
+
+# Waveforms & dumps
+waveforms/*.vcd
+waveforms/*.lxt
+waveforms/*.lxt2
+
+# Synthesis and Vivado intermediate directories/reports
+reports/netlist.json
+*.log
+*.jou
+.Xil/
+xsim.dir/
+xvhdl.pb
+xvlog.pb
+xsim.pb
+xsim.jou
+xsim.log
+webtalk.jou
+webtalk.log
+webtalk_key.export
+vivado.jou
+vivado.log
+usage_statistics_webtalk.html
+usage_statistics_webtalk.xml
+
+# Editor/OS files
+.DS_Store
+.vscode/
+*.swp
+*~

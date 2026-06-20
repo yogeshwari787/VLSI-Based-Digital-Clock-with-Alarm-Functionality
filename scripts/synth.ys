@@ -1,0 +1,27 @@
+# =============================================================================
+# Yosys Synthesis Script for Digital Clock with Alarm Functionality
+# =============================================================================
+
+# 1. Read all synthesizable Verilog source files
+read_verilog rtl/clk_en.v
+read_verilog rtl/debounce_sync.v
+read_verilog rtl/time_core.v
+read_verilog rtl/alarm_fsm.v
+read_verilog rtl/buzzer.v
+read_verilog rtl/stopwatch.v
+read_verilog rtl/seg_mux.v
+read_verilog rtl/ui_fsm.v
+read_verilog rtl/top.v
+
+# 2. Check design hierarchy and set the top module
+hierarchy -check -top top
+
+# 3. Perform synthesis targeting Xilinx 7-Series architectures
+# Flatten the hierarchy to get a global view of the design logic
+synth_xilinx -flatten
+
+# 4. Print resource utilization reports and statistics
+stat
+
+# 5. Write the synthesized design as a JSON netlist for analysis/schematics
+write_json reports/netlist.json
